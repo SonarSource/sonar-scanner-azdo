@@ -55,6 +55,17 @@ This extension provides Branch and Pull Request analysis along with:
   - **Prepare Analysis Configuration:** Configures all the required settings prior to executing a build. This task is mandatory. For .NET solutions or Java projects, this task helps SonarQube Server seamlessly integrate with MSBuild, Maven and Gradle tasks.
   - **Run Code Analysis:** Executes the source code analysis. This task isn't required for Maven or Gradle projects.
   - **Publish Quality Gate Result:** Displays the Quality Gate status in the build summary. This tasks is optional, as it may increase the overall build time.
+- A **deployment gate**, **Check SonarQube Quality Gate**, to control your release pipelines with the Quality Gate status of the build. It requires the **Publish Quality Gate Result** task in the build.
+
+### Migrating the SonarQube Cloud deployment gate
+
+If a release pipeline uses the **Check SonarQube Cloud Quality Gate** deployment gate (`SonarCloudQualityGateCheck`) from the SonarQube Cloud extension, replace it with **Check SonarQube Quality Gate** (`SonarQubeQualityGateCheck@10`):
+
+1. In the release pipeline, open the **Pre-deployment conditions** of the stage and enable **Gates**.
+2. Add the **Check SonarQube Quality Gate** gate.
+3. Remove the **Check SonarQube Cloud Quality Gate** gate.
+
+Both gates read the same Quality Gate status, published on the build by the **Publish Quality Gate Result** task, so the result is the same.
 
 The [SonarQube Server documentation][getstarted] provides instructions on installing, configuring and using the SonarQube Server extension for Azure DevOps.
 

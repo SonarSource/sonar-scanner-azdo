@@ -103,6 +103,14 @@
       }
     },
     {
+      "id": "0d6de78a-912f-4500-9aac-54e86d32a998",
+      "type": "ms.vss-distributed-task.task",
+      "targets": ["ms.vss-distributed-task.tasks"],
+      "properties": {
+        "name": "tasks/SonarQubeQualityGateCheck"
+      }
+    },
+    {
       "id": "EDC775DD-1A82-4ADD-A073-7B5813E87202",
       "description": "Service Endpoint type for SonarQube Server Connections",
       "type": "ms.vss-endpoint.service-endpoint-type",
