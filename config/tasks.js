@@ -51,8 +51,5 @@ exports.getTaskCommonFolder = function (taskName, version) {
   if (extension === "sonarcloud" && version === "v5") {
     return "latest";
   }
-  if (extension === "sonarqube" && version === "v9") {
-    return "latest";
-  }
   return `${extension}-${version}`;
 };

@@ -9,9 +9,5 @@
     "baseUrl": ".",
     "outDir": "../build/ts"
   },
-  "include": [
-    "common/latest/**/*.ts",
-    "extensions/sonarcloud/tasks/*/v5/**/*.ts",
-    "extensions/sonarqube/tasks/*/v9/**/*.ts"
-  ]
+  "include": ["common/latest/**/*.ts", "extensions/sonarcloud/tasks/*/v5/**/*.ts"]
 }
