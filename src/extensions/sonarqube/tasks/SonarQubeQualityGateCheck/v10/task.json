@@ -3,7 +3,7 @@
   "name": "SonarQubeQualityGateCheck",
   "friendlyName": "Check SonarQube Quality Gate",
   "description": "SonarQube (Server, Cloud) Quality Gate status check for a build, to be used as a release gate.",
-  "helpMarkDown": "Passes when the Quality Gate status published on the build by the 'Publish Quality Gate Result' task is OK. More information: [SonarQube Server](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarqube-extension-for-azure-devops/), [SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/scanners/sonarcloud-extension-for-azure-devops/)",
+  "helpMarkDown": "Passes when the Quality Gate status published on the build by the 'Publish Quality Gate Result' task is OK. More information: [SonarQube Server](https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/scanners/sonarqube-extension-for-azure-devops/), [SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/scanners/sonarcloud-extension-for-azure-devops/)",
   "category": "Deploy",
   "visibility": ["Release"],
   "runsOn": ["ServerGate"],
