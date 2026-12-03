@@ -124,7 +124,12 @@ export default defineConfig([globalIgnores([
     },
 }, {
     // Deprecated task versions are frozen until removal, so rules introduced by ESLint 10 are not enforced there.
-    files: ["src/common/sonarcloud-v4/**", "src/common/sonarqube-v8/**"],
+    files: [
+        "src/common/sonarcloud-v3/**",
+        "src/common/sonarcloud-v4/**",
+        "src/common/sonarqube-v7/**",
+        "src/common/sonarqube-v8/**",
+    ],
 
     rules: {
         "no-useless-assignment": "off",
