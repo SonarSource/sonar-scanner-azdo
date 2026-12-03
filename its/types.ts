@@ -35,11 +35,11 @@ export type PipelineCombination = {
   version:
     | {
         extension: "sonarcloud";
-        version: 3 | 4 | 5;
+        version: 4 | 5;
       }
     | {
         extension: "sonarqube" | "sonarqube:lts";
-        version: 7 | 8 | 9;
+        version: 8 | 9;
       };
 
   // Scanner to use

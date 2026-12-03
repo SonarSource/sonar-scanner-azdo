@@ -123,7 +123,7 @@ it.each([
 
   const reportFiles = TaskReport.findTaskFileReport(endpoint, new semver.SemVer(version));
 
-  expect(reportFiles.length).toBe(2);
+  expect(reportFiles).toHaveLength(2);
   expect(reportFiles[0]).toBe("path1");
   expect(reportFiles[1]).toBe("path2");
 
@@ -146,12 +146,12 @@ it("should find report files for SonarQube below 7.2.0", () => {
 
   const reportFiles = TaskReport.findTaskFileReport(endpoint, new semver.SemVer("7.0.0"));
 
-  expect(reportFiles.length).toBe(2);
+  expect(reportFiles).toHaveLength(2);
   expect(reportFiles[0]).toBe("path1");
   expect(reportFiles[1]).toBe("path2");
 
   expect(tl.getVariable).toHaveBeenCalledTimes(1);
-  expect(tl.getVariable).toBeCalledWith("Agent.BuildDirectory");
+  expect(tl.getVariable).toHaveBeenCalledWith("Agent.BuildDirectory");
 
   // Calculate the expected path to take account of different
   // path separators in Windows/non-Windows

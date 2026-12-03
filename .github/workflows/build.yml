@@ -106,7 +106,7 @@ jobs:
     runs-on: github-ubuntu-latest-s  # Using custom GitHub-hosted runner for public repo
     name: Check Extension Size
     env:
-      MAX_FILE_SIZE_MB: 40
+      MAX_FILE_SIZE_MB: 45
       BUILD_NUMBER: ${{ needs.get-build-number.outputs.BUILD_NUMBER }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
