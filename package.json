@@ -44,7 +44,7 @@
     "eslint-plugin-promise": "7.3.0",
     "fancy-log": "2.0.0",
     "fs-extra": "11.4.1",
-    "glob": "13.0.7",
+    "glob": "15.0.0",
     "globals": "^17.2.0",
     "gulp": "4.0.2",
     "gulp-artifactory-upload": "1.4.0",
