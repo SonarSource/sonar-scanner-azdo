@@ -137,6 +137,12 @@ exports.getBuildInfo = function (type, vssData) {
     url: process.env.CI_BUILD_URL,
     vcsRevision: process.env.GITHUB_SHA,
     vcsUrl: `https://github.com/${process.env.GITHUB_REPOSITORY}.git`,
+    vcs: [
+      {
+        url: `https://github.com/${process.env.GITHUB_REPOSITORY}.git`,
+        revision: process.env.GITHUB_SHA,
+      },
+    ],
     modules: [
       {
         id: `org.sonarsource.scanner.azdo:${name}:${packageVersion}`,
@@ -163,7 +169,8 @@ exports.getBuildInfo = function (type, vssData) {
       "java.specification.version": "1.8", // Workaround for https://jira.sonarsource.com/browse/RA-115
       [`buildInfo.env.${productAccronym.toUpperCase()}_PROJECT_VERSION`]: packageVersion,
       "buildInfo.env.ARTIFACTORY_DEPLOY_REPO": process.env.ARTIFACTORY_DEPLOY_REPO,
-      "buildInfo.env.TRAVIS_COMMIT": process.env.GITHUB_SHA,
+      "buildInfo.env.GITHUB_SHA": process.env.GITHUB_SHA,
+      "buildInfo.env.GITHUB_REF_NAME": process.env.GITHUB_REF_NAME,
     },
   };
 };
