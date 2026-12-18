@@ -121,8 +121,12 @@ exports.fileHashsum = fileHashsum;
 exports.getBuildInfo = function (type, vssData) {
   const productAccronym = type === "sonarqube" ? "sq" : "sc";
   const name = `sonar-scanner-azdo-${productAccronym}`;
-  const revision = process.env.ENV_PR ? process.env.PR_HEAD_SHA : process.env.GITHUB_SHA;
-  const branch = process.env.ENV_PR ? process.env.GITHUB_HEAD_REF : process.env.GITHUB_REF_NAME;
+  const revision = process.env.ENV_PR
+    ? process.env.PR_HEAD_SHA || process.env.GITHUB_SHA
+    : process.env.GITHUB_SHA;
+  const branch = process.env.ENV_PR
+    ? process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME
+    : process.env.GITHUB_REF_NAME;
 
   const packageVersion = getVersionBuildNumber(vssData.version);
   const vsixPaths = glob(globPath(DIST_DIR, `*-${type}.vsix`));
