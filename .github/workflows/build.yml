@@ -12,6 +12,7 @@ on:
 env:
   ENV_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
   ENV_PR: ${{ github.event.pull_request.number }}
+  PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
   DEPLOY_PULL_REQUEST: true
   ARTIFACTORY_DEPLOY_REPO: sonarsource-public-qa
   ARTIFACTORY_DEPLOY_USERNAME: vault-${{ github.repository_owner }}-${{ github.event.repository.name }}-qa-deployer
