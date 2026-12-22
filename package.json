@@ -109,6 +109,7 @@
     "azure-pipelines-task-lib": "4.17.3"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
     "azure-pipelines-task-lib": {
       "nodejs-file-downloader": {
         "follow-redirects": "1.16.2"
